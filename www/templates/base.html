@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Livre NumPy - Du débutant à l'expert{% endblock %}</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
+    <link rel="shortcut icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+    <!-- Prism.js pour la coloration syntaxique -->
+    <link href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+
+    <!-- CSS personnalisé -->
+    <link href="{{ url_for('static', filename='css/custom.css') }}" rel="stylesheet">
+
+    <!-- Configuration Prism.js pour éviter les avertissements -->
+    <script>
+        window.Prism = window.Prism || {};
+        window.Prism.manual = true; // Désactiver l'auto-highlight
+    </script>
+</head>
+  <body class="wrapper">
+    <!-- Particules flottantes pour l'effet visuel -->
+    <div class="floating-particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Menu latéral -->
+    <nav class="sidebar">
+        <a class="navbar-brand" href="{{ url_for('home') }}">
+            <i class="bi bi-book"></i> NumPy Book
+        </a>
+
+        <!-- Barre de recherche -->
+        <div class="search-container" style="padding: 0 20px 20px;">
+            <div class="input-group">
+                <input type="text" class="form-control" id="menuSearch"
+                       placeholder="Rechercher dans le menu..." style="background-color: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white;">
+                <button class="btn btn-outline-light" type="button" id="clearSearch">
+                    <i class="bi bi-x"></i>
+                </button>
+            </div>
+        </div>
+
+        <ul class="nav flex-column">
+            <li class="nav-item">
+                <a class="nav-link {% if request.endpoint == 'home' %}active{% endif %}" href="{{ url_for('home') }}">
+                    <i class="bi bi-house"></i> Accueil
+                </a>
+            </li>
+
+            {% for section_key, section in book_structure.items() %}
+            {% set is_current_section = (request.endpoint == 'chapter' and request.view_args.section == section_key) %}
+            <li class="nav-item menu-section" data-section="{{ section_key }}">
+                <a class="nav-link section-toggle{% if is_current_section %} active{% endif %}"
+                   href="#{{ section_key }}"
+                   data-bs-toggle="collapse"
+                   role="button"
+                   aria-expanded="{% if is_current_section %}true{% else %}false{% endif %}">
+                    <i class="bi bi-folder"></i> {{ section.title }}
+                    <i class="bi bi-chevron-{% if is_current_section %}up{% else %}down{% endif %} float-end chevron-icon"></i>
+                </a>
+                <ul class="collapse nav-submenu list-unstyled{% if is_current_section %} show{% endif %}" id="{{ section_key }}">
+                    {% for chapter_key, chapter in section.chapters.items() %}
+                    {% set is_current_chapter = (request.endpoint == 'chapter' and request.view_args.section == section_key and request.view_args.chapter_id == chapter_key) %}
+                    <li class="nav-item">
+                        <a class="nav-link chapter-link{% if is_current_chapter %} active{% endif %}"
+                           href="{{ url_for('chapter', section=section_key, chapter_id=chapter_key) }}">
+                            <i class="bi bi-file-earmark"></i> {{ chapter.title }}
+                        </a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </li>
+            {% endfor %}
+
+            <li class="nav-item mt-3">
+                <a class="nav-link {% if request.endpoint == 'about' %}active{% endif %}" href="{{ url_for('about') }}">
+                    <i class="bi bi-info-circle"></i> À propos
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {% if request.endpoint == 'contact' %}active{% endif %}" href="{{ url_for('contact') }}">
+                    <i class="bi bi-envelope"></i> Contact
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Contenu principal -->
+    <div class="main-content">
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Prism.js pour la coloration syntaxique -->
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+    <!-- Script de gestion du menu -->
+    <script src="{{ url_for('static', filename='js/menu.js') }}"></script>
+
+    <script>
+        // Code JavaScript minimal - tout le reste est dans menu.js
+        console.log('Template base.html chargé');
+    </script>
+
+    <!-- Script de coloration syntaxique Prism.js -->
+    <script>
+        // Configuration Prism.js pour éviter les avertissements
+        window.Prism = window.Prism || {};
+        window.Prism.manual = true; // Désactiver l'auto-highlight
+
+        // Colorer automatiquement les blocs de code après le chargement
+        document.addEventListener('DOMContentLoaded', function() {
+            // Colorer tous les blocs de code
+            const codeBlocks = document.querySelectorAll('pre code');
+            codeBlocks.forEach(block => {
+                if (!block.classList.contains('language-none')) {
+                    Prism.highlightElement(block);
+                }
+            });
+        });
+    </script>
+
+    {% block scripts %}{% endblock %}
+
+    <!-- Footer -->
+    <footer class="footer bg-dark text-light mt-5">
+        <div class="container-fluid py-4">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <small class="text-muted">Livre NumPy - Site de tutoriels</small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

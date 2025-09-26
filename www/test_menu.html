@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Menu - NumPy Book</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css">
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1a1a1a;
+            color: #ffffff;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 280px;
+            height: 100vh;
+            background-color: #2d2d2d;
+            padding: 1rem;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+
+        .sidebar .navbar-brand {
+            color: #00d4aa !important;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .sidebar .nav-link {
+            color: #cccccc !important;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            margin-bottom: 0.25rem;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar .nav-link:hover {
+            background-color: #3d3d3d;
+            color: #ffffff !important;
+        }
+
+        .sidebar .nav-link.active {
+            background-color: #00d4aa;
+            color: #ffffff !important;
+        }
+
+        .main-content {
+            margin-left: 280px;
+            padding: 2rem;
+        }
+
+        .menu-section .nav-submenu {
+            margin-left: 1rem;
+        }
+
+        .chevron-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .section-toggle.active .chevron-icon {
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+<body>
+    <!-- Menu latéral -->
+    <nav class="sidebar">
+        <a class="navbar-brand" href="#">
+            <i class="bi bi-book"></i> NumPy Book
+        </a>
+
+        <!-- Barre de recherche -->
+        <div class="mb-3">
+            <div class="input-group">
+                <input type="text" class="form-control" id="menuSearch"
+                       placeholder="Rechercher dans le menu..." style="background-color: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white;">
+                <button class="btn btn-outline-light" type="button" id="clearSearch">
+                    <i class="bi bi-x"></i>
+                </button>
+            </div>
+        </div>
+
+        <ul class="navbar-nav">
+            <!-- Accueil -->
+            <li class="nav-item">
+                <a class="nav-link" href="#">
+                    <i class="bi bi-house"></i> Accueil
+                </a>
+            </li>
+
+            <!-- Introduction -->
+            <li class="nav-item menu-section">
+                <a class="nav-link section-toggle" href="#introduction" data-bs-toggle="collapse" role="button">
+                    <i class="bi bi-chevron-down chevron-icon"></i> Introduction à NumPy
+                </a>
+                <ul class="collapse nav-submenu list-unstyled" id="introduction">
+                    <li class="nav-item">
+                        <a class="nav-link chapter-link" href="#">
+                            <i class="bi bi-file-earmark"></i> 1.1 - Qu'est-ce que NumPy ?
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link chapter-link" href="#">
+                            <i class="bi bi-file-earmark"></i> 1.2 - Pourquoi NumPy ?
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link chapter-link" href="#">
+                            <i class="bi bi-file-earmark"></i> 1.3 - Installation
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+            <!-- Tableaux -->
+            <li class="nav-item menu-section">
+                <a class="nav-link section-toggle" href="#tableaux" data-bs-toggle="collapse" role="button">
+                    <i class="bi bi-chevron-down chevron-icon"></i> Les tableaux NumPy
+                </a>
+                <ul class="collapse nav-submenu list-unstyled" id="tableaux">
+                    <li class="nav-item">
+                        <a class="nav-link chapter-link active" href="#">
+                            <i class="bi bi-file-earmark"></i> 2.1 - Création de tableaux
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link chapter-link" href="#">
+                            <i class="bi bi-file-earmark"></i> 2.2 - Différences listes/tableaux
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link chapter-link" href="#">
+                            <i class="bi bi-file-earmark"></i> 2.3 - Types de données
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+            <!-- Liens du bas -->
+            <li class="nav-item mt-3">
+                <a class="nav-link" href="#">
+                    <i class="bi bi-info-circle"></i> À propos
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#">
+                    <i class="bi bi-envelope"></i> Contact
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Contenu principal -->
+    <div class="main-content">
+        <h1>🧪 Test du Menu NumPy</h1>
+        <p>Cette page teste le fonctionnement du menu latéral avec JavaScript simplifié.</p>
+
+        <div class="alert alert-success">
+            <h4>✅ Test réussi !</h4>
+            <p>Si vous voyez ce message, le serveur fonctionne correctement.</p>
+        </div>
+
+        <div class="alert alert-info">
+            <h4>🔍 Instructions de test :</h4>
+            <ul>
+                <li>Cliquez sur "Les tableaux NumPy" pour ouvrir l'accordéon</li>
+                <li>Le chapitre "2.1 - Création de tableaux" devrait être actif (fond vert)</li>
+                <li>Utilisez la barre de recherche pour filtrer le menu</li>
+                <li>Vérifiez la console du navigateur (F12) pour les logs JavaScript</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Script de gestion du menu -->
+    <script src="static/js/menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+# Service Systemd pour NumPy Book
+# Placez ce fichier dans /etc/systemd/system/
+# Puis exécutez :
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable numpy-book
+#   sudo systemctl start numpy-book
+
+[Unit]
+Description=NumPy Book - Site web éducatif
+After=network.target
+Requires=network.target
+
+[Service]
+Type=exec
+User=www-data
+Group=www-data
+
+# Répertoire de l'application
+WorkingDirectory=/path/to/numpy-book/www
+
+# Variables d'environnement
+Environment="FLASK_ENV=production"
+Environment="SECRET_KEY=your-production-secret-key-change-this"
+Environment="HOST=127.0.0.1"
+Environment="PORT=8000"
+
+# Commande de lancement
+ExecStart=/path/to/numpy-book/www/venv/bin/gunicorn \
+    --bind 127.0.0.1:8000 \
+    --workers 4 \
+    --worker-class gevent \
+    --worker-connections 1000 \
+    --max-requests 1000 \
+    --max-requests-jitter 50 \
+    --timeout 30 \
+    --keepalive 10 \
+    --access-logfile /var/log/numpy-book/access.log \
+    --error-logfile /var/log/numpy-book/error.log \
+    --log-level info \
+    app:app
+
+# Redémarrage automatique
+Restart=always
+RestartSec=5
+
+# Limites de ressources
+LimitNOFILE=65536
+MemoryLimit=1G
+
+# Sécurité
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/path/to/numpy-book /var/log/numpy-book
+
+[Install]
+WantedBy=multi-user.target

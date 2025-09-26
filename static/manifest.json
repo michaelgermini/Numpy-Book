@@ -1,0 +1,73 @@
+{
+  "name": "Livre NumPy - Du Débutant à l'Expert",
+  "short_name": "NumPy Book",
+  "description": "Apprenez NumPy de façon interactive avec ce livre complet et moderne",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1a1a2e",
+  "theme_color": "#e94560",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "fr-FR",
+  "categories": ["education", "books", "programming"],
+  "icons": [
+    {
+      "src": "/static/favicon.ico",
+      "sizes": "16x16",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "/static/favicon.png",
+      "sizes": "16x16",
+      "type": "image/png"
+    },
+    {
+      "src": "/static/img/favicon.svg",
+      "sizes": "32x32",
+      "type": "image/svg+xml"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Introduction",
+      "short_name": "Intro",
+      "description": "Commencer par l'introduction à NumPy",
+      "url": "/chapter/introduction/1.1",
+      "icons": [
+        {
+          "src": "/static/img/favicon.svg",
+          "sizes": "32x32"
+        }
+      ]
+    },
+    {
+      "name": "Tableaux",
+      "short_name": "Arrays",
+      "description": "Apprendre la création de tableaux",
+      "url": "/chapter/tableaux/2.1",
+      "icons": [
+        {
+          "src": "/static/img/favicon.svg",
+          "sizes": "32x32"
+        }
+      ]
+    },
+    {
+      "name": "Indexation",
+      "short_name": "Indexing",
+      "description": "Maîtriser l'indexation et le slicing",
+      "url": "/chapter/tableaux/2.2",
+      "icons": [
+        {
+          "src": "/static/img/favicon.svg",
+          "sizes": "32x32"
+        }
+      ]
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false,
+  "edge_side_panel": {
+    "preferred_width": 400
+  }
+}

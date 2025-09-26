@@ -1,0 +1,235 @@
+{% extends "base.html" %}
+
+{% block title %}À propos - Livre NumPy{% endblock %}
+
+{% block content %}
+<div class="fade-in">
+    <!-- Header -->
+    <div class="content-header">
+        <h1><i class="bi bi-info-circle"></i> À propos de ce livre</h1>
+        <p>Découvrez l'objectif et la philosophie de ce guide NumPy</p>
+    </div>
+
+    <!-- Présentation -->
+    <div class="content-card">
+        <div class="row">
+            <div class="col-lg-8">
+                <h3><i class="bi bi-book-open"></i> Objectif du livre</h3>
+                <p class="lead">
+                    Ce livre a été conçu pour accompagner votre apprentissage de NumPy,
+                    la bibliothèque fondamentale du calcul scientifique en Python.
+                </p>
+                <p>
+                    Que vous soyez débutant complet ou développeur expérimenté souhaitant maîtriser NumPy,
+                    ce guide progressif vous fournira toutes les connaissances nécessaires pour utiliser
+                    efficacement cette bibliothèque puissante.
+                </p>
+
+                <h4><i class="bi bi-target"></i> Ce que vous apprendrez</h4>
+                <ul>
+                    <li>Les concepts fondamentaux des tableaux NumPy (ndarray)</li>
+                    <li>Les opérations vectorielles et le broadcasting</li>
+                    <li>Les fonctions mathématiques et statistiques</li>
+                    <li>L'algèbre linéaire et les valeurs propres</li>
+                    <li>Les applications pratiques en data science</li>
+                    <li>Les optimisations de performance</li>
+                </ul>
+            </div>
+            <div class="col-lg-4">
+                <div class="alert alert-info">
+                    <h5><i class="bi bi-clock"></i> Durée estimée</h5>
+                    <ul class="mb-0">
+                        <li>Débutant : 2-3 semaines</li>
+                        <li>Intermédiaire : 1-2 semaines</li>
+                        <li>Révision : quelques jours</li>
+                    </ul>
+                </div>
+
+                <div class="alert alert-success">
+                    <h5><i class="bi bi-star"></i> Niveau requis</h5>
+                    <p class="mb-0">Notions de base en Python</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Philosophie -->
+    <div class="content-card">
+        <h3><i class="bi bi-lightbulb"></i> Philosophie pédagogique</h3>
+
+        <div class="row">
+            <div class="col-md-6">
+                <h5><i class="bi bi-check-circle" style="color: #5cb85c;"></i> Approche pratique</h5>
+                <p>
+                    Chaque concept est illustré par des exemples de code exécutables
+                    que vous pouvez tester immédiatement.
+                </p>
+            </div>
+            <div class="col-md-6">
+                <h5><i class="bi bi-graph-up" style="color: #5bc0de;"></i> Progressivité</h5>
+                <p>
+                    Les concepts sont présentés du plus simple au plus complexe,
+                    avec des rappels réguliers des notions précédentes.
+                </p>
+            </div>
+        </div>
+
+        <div class="row mt-3">
+            <div class="col-md-6">
+                <h5><i class="bi bi-code" style="color: #ffc107;"></i> Code fonctionnel</h5>
+                <p>
+                    Tout le code présenté a été testé et fonctionne.
+                    Les erreurs courantes sont anticipées et expliquées.
+                </p>
+            </div>
+            <div class="col-md-6">
+                <h5><i class="bi bi-trophy" style="color: #e94560;"></i> Applications concrètes</h5>
+                <p>
+                    Chaque chapitre se termine par des applications pratiques
+                    dans des domaines comme la data science ou l'analyse de données.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Structure détaillée -->
+    <div class="content-card">
+        <h3><i class="bi bi-diagram-3"></i> Structure détaillée</h3>
+
+        <div class="accordion" id="structureDetail">
+            <div class="accordion-item" style="background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#part1" style="background-color: var(--secondary-dark); color: white;">
+                        <strong>Partie I - Bases de NumPy</strong>
+                    </button>
+                </h2>
+                <div id="part1" class="accordion-collapse collapse">
+                    <div class="accordion-body" style="background-color: var(--primary-dark);">
+                        <ul>
+                            <li><strong>Chapitre 1 :</strong> Introduction à NumPy (installation, concepts de base)</li>
+                            <li><strong>Chapitre 2 :</strong> Les tableaux NumPy (création, types, différences avec listes)</li>
+                            <li><strong>Chapitre 3 :</strong> Indexation et slicing (accès, découpage, masquage)</li>
+                            <li><strong>Chapitre 4 :</strong> Opérations de base (arithmétiques, broadcasting)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item mt-2" style="background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#part2" style="background-color: var(--secondary-dark); color: white;">
+                        <strong>Partie II - Calcul scientifique</strong>
+                    </button>
+                </h2>
+                <div id="part2" class="accordion-collapse collapse">
+                    <div class="accordion-body" style="background-color: var(--primary-dark);">
+                        <ul>
+                            <li><strong>Chapitre 5 :</strong> Fonctions mathématiques (trigonométrie, exponentielles)</li>
+                            <li><strong>Chapitre 6 :</strong> Statistiques et agrégations (moyenne, médiane, variance)</li>
+                            <li><strong>Chapitre 7 :</strong> Manipulation de tableaux (reshape, concaténation)</li>
+                            <li><strong>Chapitre 8 :</strong> Algèbre linéaire (produit matriciel, déterminant)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item mt-2" style="background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#part3" style="background-color: var(--secondary-dark); color: white;">
+                        <strong>Partie III - Applications pratiques</strong>
+                    </button>
+                </h2>
+                <div id="part3" class="accordion-collapse collapse">
+                    <div class="accordion-body" style="background-color: var(--primary-dark);">
+                        <ul>
+                            <li><strong>Chapitre 9 :</strong> NumPy et fichiers (sauvegarde, chargement)</li>
+                            <li><strong>Chapitre 10 :</strong> NumPy et visualisation (graphiques, plots)</li>
+                            <li><strong>Chapitre 11 :</strong> NumPy et data science (prétraitement)</li>
+                            <li><strong>Chapitre 12 :</strong> NumPy et machine learning (régression, perceptron)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item mt-2" style="background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#part4" style="background-color: var(--secondary-dark); color: white;">
+                        <strong>Partie IV - Aller plus loin</strong>
+                    </button>
+                </h2>
+                <div id="part4" class="accordion-collapse collapse">
+                    <div class="accordion-body" style="background-color: var(--primary-dark);">
+                        <ul>
+                            <li><strong>Chapitre 13 :</strong> Optimisation avec NumPy (performance, vectorisation)</li>
+                            <li><strong>Chapitre 14 :</strong> Interopérabilité (Pandas, TensorFlow, SciPy)</li>
+                            <li><strong>Chapitre 15 :</strong> Cas pratiques avancés (images, simulation)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Technologies utilisées -->
+    <div class="content-card">
+        <h3><i class="bi bi-tools"></i> Technologies utilisées</h3>
+
+        <div class="row">
+            <div class="col-md-6">
+                <h5>Backend</h5>
+                <ul>
+                    <li><strong>Python 3.7+</strong> - Langage principal</li>
+                    <li><strong>Flask</strong> - Framework web léger</li>
+                    <li><strong>NumPy</strong> - Bibliothèque de calcul scientifique</li>
+                    <li><strong>Markdown</strong> - Format de contenu</li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <h5>Frontend</h5>
+                <ul>
+                    <li><strong>Bootstrap 5</strong> - Framework CSS</li>
+                    <li><strong>Bootstrap Icons</strong> - Icônes vectorielles</li>
+                    <li><strong>Prism.js</strong> - Coloration syntaxique</li>
+                    <li><strong>Google Fonts</strong> - Typographie</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call to action -->
+    <div class="content-card text-center">
+        <h3><i class="bi bi-rocket"></i> Prêt à commencer votre apprentissage ?</h3>
+        <p class="lead">Cliquez ci-dessous pour accéder au premier chapitre !</p>
+        <a href="{{ url_for('chapter', section='introduction', chapter_id='1.1') }}" class="btn-custom">
+            <i class="bi bi-play-circle"></i> Commencer l'aventure NumPy
+        </a>
+    </div>
+</div>
+
+{% block scripts %}
+<script>
+// Animation des éléments au scroll
+document.addEventListener('DOMContentLoaded', function() {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.content-card').forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(30px)';
+        card.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+        observer.observe(card);
+    });
+});
+</script>
+{% endblock %}
+{% endblock %}

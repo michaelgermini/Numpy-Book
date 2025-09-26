@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Démo Menu Latéral - NumPy Book</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-dark: #1a1a2e;
+            --secondary-dark: #16213e;
+            --accent-color: #0f3460;
+            --text-light: #e94560;
+            --text-white: #ffffff;
+            --sidebar-width: 280px;
+        }
+
+        body {
+            background-color: var(--primary-dark);
+            color: var(--text-white);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: var(--sidebar-width);
+            background-color: var(--secondary-dark);
+            padding: 20px 0;
+            overflow-y: auto;
+            z-index: 1000;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.3);
+        }
+
+        .sidebar .navbar-brand {
+            color: var(--text-light) !important;
+            font-size: 1.5rem;
+            font-weight: bold;
+            padding: 0 20px;
+            margin-bottom: 30px;
+            display: block;
+        }
+
+        .search-container {
+            padding: 0 20px 20px;
+        }
+
+        .search-container .input-group {
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 25px;
+            overflow: hidden;
+        }
+
+        .search-container .form-control {
+            background-color: transparent;
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            border-radius: 25px 0 0 25px !important;
+        }
+
+        .search-container .form-control:focus {
+            background-color: rgba(255,255,255,0.1);
+            border-color: var(--text-light);
+            color: white;
+            box-shadow: 0 0 0 0.2rem rgba(233, 69, 96, 0.25);
+        }
+
+        .search-container .btn {
+            border-radius: 0 25px 25px 0 !important;
+            border-left: none;
+        }
+
+        .sidebar .nav-link {
+            color: var(--text-white) !important;
+            padding: 12px 20px;
+            margin: 2px 10px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .sidebar .nav-link:hover {
+            background-color: rgba(15, 52, 96, 0.4) !important;
+            transform: translateX(5px);
+        }
+
+        .sidebar .nav-link.active {
+            background: linear-gradient(135deg, var(--text-light), var(--accent-color)) !important;
+            color: var(--secondary-dark) !important;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(233, 69, 96, 0.3);
+            transform: translateX(8px);
+            position: relative;
+        }
+
+        .sidebar .nav-link.active::before {
+            content: '';
+            position: absolute;
+            left: -15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 6px;
+            height: 6px;
+            background: var(--secondary-dark);
+            border-radius: 50%;
+            box-shadow: 0 0 6px var(--text-light);
+        }
+
+        .sidebar .nav-submenu .nav-link.active {
+            background: rgba(233, 69, 96, 0.2) !important;
+            color: var(--text-light) !important;
+            border-left: 3px solid var(--text-light);
+            margin-left: -3px;
+            position: relative;
+        }
+
+        .sidebar .nav-submenu .nav-link.active::before {
+            content: '';
+            position: absolute;
+            left: -18px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 8px;
+            height: 2px;
+            background: var(--text-light);
+            border-radius: 1px;
+        }
+
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding: 30px;
+            min-height: 100vh;
+        }
+
+        .demo-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .feature-highlight {
+            background: linear-gradient(135deg, rgba(233, 69, 96, 0.1), rgba(15, 52, 96, 0.1));
+            border: 1px solid rgba(233, 69, 96, 0.2);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+
+        .nav-submenu.show {
+            background: rgba(15, 52, 96, 0.1);
+            border-radius: 8px;
+            margin: 5px 0;
+        }
+
+        .sidebar .nav-link[aria-expanded="true"] {
+            background-color: rgba(15, 52, 96, 0.3) !important;
+            border-left: 3px solid var(--accent-color);
+        }
+
+        @keyframes highlight {
+            0% { background-color: rgba(255, 193, 7, 0.8); }
+            100% { background-color: rgba(255, 193, 7, 0.3); }
+        }
+
+        .search-highlight {
+            background-color: rgba(255, 193, 7, 0.3);
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-weight: bold;
+            color: var(--text-white);
+            box-shadow: 0 0 4px rgba(255, 193, 7, 0.5);
+            animation: highlight 1s ease-out;
+        }
+
+        .sidebar-toggle {
+            display: none;
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            z-index: 1001;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .sidebar.show {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .sidebar-toggle {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Menu latéral -->
+    <nav class="sidebar">
+        <a class="navbar-brand" href="#">
+            <i class="bi bi-book"></i> NumPy Book
+        </a>
+
+        <!-- Barre de recherche -->
+        <div class="search-container">
+            <div class="input-group">
+                <input type="text" class="form-control" id="menuSearch"
+                       placeholder="Rechercher dans le menu...">
+                <button class="btn btn-outline-light" type="button" id="clearSearch">
+                    <i class="bi bi-x"></i>
+                </button>
+            </div>
+        </div>
+
+        <ul class="nav flex-column">
+            <li class="nav-item">
+                <a class="nav-link active" href="#">
+                    <i class="bi bi-house"></i> Accueil
+                </a>
+            </li>
+
+            <li class="nav-item menu-section">
+                <a class="nav-link" href="#introduction" data-bs-toggle="collapse" role="button">
+                    <i class="bi bi-folder"></i> Introduction à NumPy
+                    <i class="bi bi-chevron-down float-end"></i>
+                </a>
+                <div class="collapse nav-submenu" id="introduction">
+                    <a class="nav-link" href="#">
+                        <i class="bi bi-file-earmark"></i> Qu'est-ce que NumPy ?
+                    </a>
+                    <a class="nav-link" href="#">
+                        <i class="bi bi-file-earmark"></i> Pourquoi NumPy ?
+                    </a>
+                    <a class="nav-link" href="#">
+                        <i class="bi bi-file-earmark"></i> Installation
+                    </a>
+                </div>
+            </li>
+
+            <li class="nav-item menu-section">
+                <a class="nav-link" href="#tableaux" data-bs-toggle="collapse" role="button" aria-expanded="true">
+                    <i class="bi bi-folder"></i> Les tableaux NumPy
+                    <i class="bi bi-chevron-up float-end"></i>
+                </a>
+                <div class="collapse nav-submenu show" id="tableaux">
+                    <a class="nav-link active" href="#">
+                        <i class="bi bi-file-earmark"></i> Création de tableaux
+                    </a>
+                    <a class="nav-link" href="#">
+                        <i class="bi bi-file-earmark"></i> Différences listes/tableaux
+                    </a>
+                    <a class="nav-link" href="#">
+                        <i class="bi bi-file-earmark"></i> Types de données
+                    </a>
+                </div>
+            </li>
+
+            <li class="nav-item mt-3">
+                <a class="nav-link" href="#">
+                    <i class="bi bi-info-circle"></i> À propos
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#">
+                    <i class="bi bi-envelope"></i> Contact
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Contenu principal -->
+    <div class="main-content">
+        <div class="demo-card">
+            <h2><i class="bi bi-stars"></i> Démonstration du Menu Latéral</h2>
+            <p class="lead">
+                Cette page démontre les fonctionnalités avancées du menu latéral avec thème sombre.
+            </p>
+        </div>
+
+        <div class="demo-card">
+            <h3><i class="bi bi-check-circle"></i> Fonctionnalités actives</h3>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="feature-highlight">
+                        <h5><i class="bi bi-house"></i> Élément actif</h5>
+                        <p>L'élément "Accueil" est mis en évidence avec un gradient rouge et un indicateur visuel.</p>
+                    </div>
+
+                    <div class="feature-highlight">
+                        <h5><i class="bi bi-folder-open"></i> Accordéon ouvert</h5>
+                        <p>La section "Les tableaux NumPy" reste ouverte et son élément actif est indiqué.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="feature-highlight">
+                        <h5><i class="bi bi-search"></i> Recherche intégrée</h5>
+                        <p>Essayez de taper quelque chose dans la barre de recherche en haut du menu.</p>
+                    </div>
+
+                    <div class="feature-highlight">
+                        <h5><i class="bi bi-phone"></i> Responsive</h5>
+                        <p>Redimensionnez la fenêtre pour voir le menu hamburger sur mobile.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-card">
+            <h3><i class="bi bi-lightbulb"></i> Comment utiliser la recherche</h3>
+            <ol>
+                <li>Cliquez dans la barre de recherche en haut du menu latéral</li>
+                <li>Tapez un mot-clé comme "tableau" ou "numpy"</li>
+                <li>Observez comment les éléments correspondants sont mis en évidence</li>
+                <li>Les accordéons s'ouvrent automatiquement pour montrer les résultats</li>
+                <li>Utilisez Échap ou le bouton X pour effacer la recherche</li>
+            </ol>
+        </div>
+
+        <div class="demo-card">
+            <h3><i class="bi bi-code"></i> Code pour reproduire</h3>
+            <pre><code class="language-javascript">// Exemple d'utilisation du menu
+document.addEventListener('DOMContentLoaded', function() {
+    // Le menu gère automatiquement :
+    // - L'état actif des éléments
+    // - L'ouverture des accordéons
+    // - La recherche en temps réel
+    // - La sauvegarde de l'état (localStorage)
+});</code></pre>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Simulation des fonctionnalités du menu
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuSearch = document.getElementById('menuSearch');
+            const clearSearch = document.getElementById('clearSearch');
+            const menuSections = document.querySelectorAll('.menu-section');
+
+            function filterMenu(query) {
+                const searchTerm = query.toLowerCase().trim();
+
+                if (!searchTerm) {
+                    menuSections.forEach(section => {
+                        section.style.display = 'block';
+                        const links = section.querySelectorAll('.nav-link');
+                        links.forEach(link => {
+                            link.style.display = 'block';
+                            link.classList.remove('search-highlight');
+                        });
+                    });
+                    return;
+                }
+
+                menuSections.forEach(section => {
+                    const sectionText = section.textContent.toLowerCase();
+                    const links = section.querySelectorAll('.nav-link');
+                    let hasResults = false;
+
+                    links.forEach(link => {
+                        const linkText = link.textContent.toLowerCase();
+                        const linkElement = link;
+
+                        if (linkText.includes(searchTerm)) {
+                            linkElement.style.display = 'block';
+                            linkElement.innerHTML = linkElement.innerHTML.replace(
+                                new RegExp(`(${searchTerm})`, 'gi'),
+                                '<span class="search-highlight">$1</span>'
+                            );
+                            hasResults = true;
+
+                            // Ouvrir l'accordéon
+                            const collapse = section.querySelector('.collapse');
+                            if (collapse) {
+                                const bsCollapse = new bootstrap.Collapse(collapse, { show: true });
+                            }
+                        } else {
+                            linkElement.style.display = 'none';
+                            linkElement.innerHTML = linkElement.innerHTML.replace(
+                                /<span class="search-highlight">([^<]+)<\/span>/gi,
+                                '$1'
+                            );
+                        }
+                    });
+
+                    section.style.display = hasResults ? 'block' : 'none';
+                });
+            }
+
+            menuSearch.addEventListener('input', function(e) {
+                filterMenu(e.target.value);
+            });
+
+            clearSearch.addEventListener('click', function() {
+                menuSearch.value = '';
+                filterMenu('');
+                menuSearch.focus();
+            });
+
+            menuSearch.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    this.value = '';
+                    filterMenu('');
+                }
+            });
+
+            // Gestion responsive
+            if (window.innerWidth <= 768) {
+                const sidebar = document.querySelector('.sidebar');
+                const mainContent = document.querySelector('.main-content');
+
+                const toggleBtn = document.createElement('button');
+                toggleBtn.className = 'sidebar-toggle';
+                toggleBtn.innerHTML = '<i class="bi bi-list"></i>';
+                toggleBtn.onclick = function() {
+                    sidebar.classList.toggle('show');
+                };
+                document.body.appendChild(toggleBtn);
+
+                mainContent.addEventListener('click', function() {
+                    if (sidebar.classList.contains('show')) {
+                        sidebar.classList.remove('show');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

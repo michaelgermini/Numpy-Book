@@ -1,0 +1,89 @@
+{
+  "app": {
+    "name": "Livre NumPy - Du Débutant à l'Expert",
+    "version": "1.0.0",
+    "author": "Assistant IA",
+    "description": "Application web interactive pour apprendre NumPy",
+    "language": "fr",
+    "theme": "dark"
+  },
+
+  "navigation": {
+    "sidebar": {
+      "width": "300px",
+      "collapsed": false,
+      "searchable": true,
+      "animations": true
+    },
+    "breadcrumbs": {
+      "enabled": true,
+      "separator": ">"
+    }
+  },
+
+  "content": {
+    "syntaxHighlighting": {
+      "theme": "dark",
+      "languages": ["python", "bash", "json"],
+      "copyButtons": true
+    },
+    "math": {
+      "enabled": true,
+      "engine": "katex"
+    },
+    "tables": {
+      "responsive": true,
+      "sortable": false
+    }
+  },
+
+  "performance": {
+    "lazyLoading": true,
+    "imageOptimization": true,
+    "caching": {
+      "static": true,
+      "dynamic": false
+    },
+    "compression": true
+  },
+
+  "accessibility": {
+    "highContrast": false,
+    "reducedMotion": false,
+    "keyboardNavigation": true,
+    "screenReader": true
+  },
+
+  "analytics": {
+    "enabled": false,
+    "trackingId": null,
+    "events": {
+      "pageView": true,
+      "chapterView": true,
+      "copyCode": true,
+      "search": true
+    }
+  },
+
+  "social": {
+    "shareButtons": true,
+    "platforms": ["twitter", "linkedin", "facebook"],
+    "hashtags": ["NumPy", "Python", "DataScience"]
+  },
+
+  "features": {
+    "darkMode": true,
+    "search": true,
+    "bookmarks": false,
+    "notes": false,
+    "progress": true,
+    "quizzes": false
+  },
+
+  "integrations": {
+    "googleFonts": true,
+    "fontAwesome": true,
+    "prism": true,
+    "bootstrap": true
+  }
+}

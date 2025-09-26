@@ -1,0 +1,277 @@
+{% extends "base.html" %}
+
+{% block title %}Contact - Livre NumPy{% endblock %}
+
+{% block content %}
+<div class="fade-in">
+    <!-- Header -->
+    <div class="content-header">
+        <h1><i class="bi bi-envelope"></i> Contact</h1>
+        <p>Questions, commentaires ou suggestions ? N'hésitez pas !</p>
+    </div>
+
+    <!-- Informations de contact -->
+    <div class="content-card">
+        <div class="row">
+            <div class="col-lg-6">
+                <h3><i class="bi bi-chat-dots"></i> Discutons !</h3>
+                <p>
+                    Ce livre a été créé pour vous aider dans votre apprentissage de NumPy.
+                    Si vous avez des questions, des suggestions d'amélioration, ou si vous
+                    rencontrez des difficultés, n'hésitez pas à me contacter.
+                </p>
+
+                <div class="alert alert-info">
+                    <h5><i class="bi bi-lightbulb"></i> Types de questions bienvenues</h5>
+                    <ul class="mb-0">
+                        <li>Clarifications sur un concept</li>
+                        <li>Exemples supplémentaires demandés</li>
+                        <li>Corrections d'erreurs</li>
+                        <li>Suggestions d'améliorations</li>
+                        <li>Questions sur les applications pratiques</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="alert alert-success">
+                    <h5><i class="bi bi-github"></i> Contributions</h5>
+                    <p>
+                        Ce livre est open source ! Si vous souhaitez contribuer en ajoutant
+                        des exemples, en corrigeant des erreurs, ou en améliorant le contenu,
+                        vos contributions sont les bienvenues.
+                    </p>
+                    <p class="mb-0">
+                        <i class="bi bi-star"></i> ⭐ Si ce livre vous aide, n'hésitez pas à le mettre en favori !
+                    </p>
+                </div>
+
+                <div class="alert alert-warning">
+                    <h5><i class="bi bi-exclamation-triangle"></i> Signaler un problème</h5>
+                    <p class="mb-0">
+                        Si vous trouvez une erreur ou un exemple qui ne fonctionne pas,
+                        merci de le signaler pour que je puisse l'améliorer.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Formulaire de contact simulé -->
+    <div class="content-card">
+        <h3><i class="bi bi-send"></i> Formulaire de contact</h3>
+        <p class="text-muted">
+            <i class="bi bi-info-circle"></i>
+            Ce formulaire est simulé pour démonstration. Dans un vrai site web,
+            il serait connecté à un système de traitement des emails.
+        </p>
+
+        <form id="contactForm">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Nom</label>
+                        <input type="text" class="form-control" id="name" placeholder="Votre nom"
+                               style="background-color: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white;">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" placeholder="votre.email@example.com"
+                               style="background-color: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="subject" class="form-label">Sujet</label>
+                <select class="form-select" id="subject"
+                        style="background-color: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white;">
+                    <option value="">Choisissez un sujet</option>
+                    <option value="question">Question sur le contenu</option>
+                    <option value="correction">Correction d'erreur</option>
+                    <option value="suggestion">Suggestion d'amélioration</option>
+                    <option value="bug">Problème technique</option>
+                    <option value="other">Autre</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="message" class="form-label">Message</label>
+                <textarea class="form-control" id="message" rows="5"
+                          placeholder="Votre message..."
+                          style="background-color: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; resize: vertical;"></textarea>
+            </div>
+
+            <div class="mb-3 form-check">
+                <input type="checkbox" class="form-check-input" id="newsletter">
+                <label class="form-check-label" for="newsletter">
+                    Je souhaite recevoir des mises à jour sur NumPy et le calcul scientifique
+                </label>
+            </div>
+
+            <button type="submit" class="btn-custom">
+                <i class="bi bi-send"></i> Envoyer le message
+            </button>
+        </form>
+    </div>
+
+    <!-- Autres moyens de contact -->
+    <div class="content-card">
+        <h3><i class="bi bi-chat-quote"></i> Autres moyens de contact</h3>
+
+        <div class="row">
+            <div class="col-md-4">
+                <div class="text-center">
+                    <i class="bi bi-github" style="font-size: 3rem; color: var(--text-light);"></i>
+                    <h5 class="mt-2">GitHub</h5>
+                    <p>Issues et pull requests</p>
+                    <small class="text-muted">github.com/numpy-book</small>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-center">
+                    <i class="bi bi-twitter" style="font-size: 3rem; color: var(--text-light);"></i>
+                    <h5 class="mt-2">Twitter</h5>
+                    <p>Actualités et discussions</p>
+                    <small class="text-muted">@numpy_book</small>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-center">
+                    <i class="bi bi-envelope" style="font-size: 3rem; color: var(--text-light);"></i>
+                    <h5 class="mt-2">Email</h5>
+                    <p>Contact direct</p>
+                    <small class="text-muted">contact@numpy-book.dev</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="content-card">
+        <h3><i class="bi bi-question-circle"></i> Questions fréquentes</h3>
+
+        <div class="accordion" id="faqAccordion">
+            <div class="accordion-item" style="background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq1" style="background-color: var(--secondary-dark); color: white;">
+                        Comment installer NumPy ?
+                    </button>
+                </h2>
+                <div id="faq1" class="accordion-collapse collapse">
+                    <div class="accordion-body" style="background-color: var(--primary-dark); color: white;">
+                        <p>Pour installer NumPy, utilisez pip :</p>
+                        <code class="d-block p-2 mb-2" style="background-color: #2d3748;">pip install numpy</code>
+                        <p>Ou avec conda :</p>
+                        <code class="d-block p-2" style="background-color: #2d3748;">conda install numpy</code>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item mt-2" style="background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq2" style="background-color: var(--secondary-dark); color: white;">
+                        Puis-je contribuer au livre ?
+                    </button>
+                </h2>
+                <div id="faq2" class="accordion-collapse collapse">
+                    <div class="accordion-body" style="background-color: var(--primary-dark); color: white;">
+                        <p>Absolument ! Ce livre est open source. Vous pouvez :</p>
+                        <ul>
+                            <li>Signaler des erreurs</li>
+                            <li>Proposer des améliorations</li>
+                            <li>Ajouter des exemples</li>
+                            <li>Traduire dans d'autres langues</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item mt-2" style="background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq3" style="background-color: var(--secondary-dark); color: white;">
+                        Le livre est-il à jour ?
+                    </button>
+                </h2>
+                <div id="faq3" class="accordion-collapse collapse">
+                    <div class="accordion-body" style="background-color: var(--primary-dark); color: white;">
+                        <p>Oui ! Le contenu est régulièrement mis à jour pour refléter :</p>
+                        <ul>
+                            <li>Les dernières versions de NumPy</li>
+                            <li>Les meilleures pratiques actuelles</li>
+                            <li>Les nouveaux cas d'usage</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.form-control:focus, .form-select:focus {
+    background-color: rgba(255,255,255,0.1) !important;
+    border-color: var(--text-light) !important;
+    color: white !important;
+    box-shadow: 0 0 0 0.2rem rgba(233, 69, 96, 0.25);
+}
+
+.form-check-input:checked {
+    background-color: var(--text-light);
+    border-color: var(--text-light);
+}
+</style>
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const contactForm = document.getElementById('contactForm');
+
+    contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // Simulation d'envoi
+        const submitBtn = contactForm.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+
+        submitBtn.innerHTML = '<i class="bi bi-hourglass-split"></i> Envoi en cours...';
+        submitBtn.disabled = true;
+
+        setTimeout(() => {
+            submitBtn.innerHTML = '<i class="bi bi-check-circle"></i> Message envoyé !';
+            submitBtn.className = 'btn btn-success';
+
+            setTimeout(() => {
+                submitBtn.innerHTML = originalText;
+                submitBtn.className = 'btn-custom';
+                submitBtn.disabled = false;
+                contactForm.reset();
+            }, 3000);
+        }, 2000);
+    });
+
+    // Animation des éléments
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.content-card').forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(30px)';
+        card.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+        observer.observe(card);
+    });
+});
+</script>
+{% endblock %}
+{% endblock %}

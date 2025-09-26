@@ -1,0 +1,297 @@
+{% extends "base.html" %}
+
+{% block title %}{{ chapter_info.title }} - Livre NumPy{% endblock %}
+
+{% block content %}
+<div class="fade-in">
+    <!-- Header du chapitre -->
+    <div class="content-header">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb" style="background: none; padding: 0;">
+                <li class="breadcrumb-item">
+                    <a href="{{ url_for('home') }}" style="color: var(--text-white);">Accueil</a>
+                </li>
+                <li class="breadcrumb-item">
+                    <span style="color: var(--text-light);">{{ book_structure[section].title }}</span>
+                </li>
+                <li class="breadcrumb-item active" style="color: var(--text-white);">
+                    {{ chapter_id }} - {{ chapter_info.title }}
+                </li>
+            </ol>
+        </nav>
+
+        <h1><i class="bi bi-file-earmark-text"></i> {{ chapter_info.title }}</h1>
+        <p class="mb-0">Chapitre {{ chapter_id }} - {{ book_structure[section].title }}</p>
+    </div>
+
+    <!-- Navigation entre chapitres -->
+    <div class="content-card">
+        <div class="d-flex justify-content-between align-items-center">
+            {% set chapters_list = book_structure[section].chapters.items() | list %}
+            {% set current_index = 0 %}
+            {% for chapter_item in chapters_list %}
+                {% if chapter_item[0] == chapter_id %}
+                    {% set current_index = loop.index0 %}
+                {% endif %}
+            {% endfor %}
+
+            <div>
+                {% if current_index > 0 %}
+                {% set prev_chapter = chapters_list[current_index - 1] %}
+                <a href="{{ url_for('chapter', section=section, chapter_id=prev_chapter[0]) }}"
+                   class="btn btn-outline-light btn-sm">
+                    <i class="bi bi-chevron-left"></i> {{ prev_chapter[0] }} - {{ prev_chapter[1].title }}
+                </a>
+                {% endif %}
+            </div>
+
+            <div class="text-center">
+                <small class="text-muted">
+                    Chapitre {{ current_index + 1 }} sur {{ chapters_list | length }}
+                </small>
+            </div>
+
+            <div>
+                {% if current_index < (chapters_list | length - 1) %}
+                {% set next_chapter = chapters_list[current_index + 1] %}
+                <a href="{{ url_for('chapter', section=section, chapter_id=next_chapter[0]) }}"
+                   class="btn btn-outline-light btn-sm">
+                    {{ next_chapter[0] }} - {{ next_chapter[1].title }} <i class="bi bi-chevron-right"></i>
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenu du chapitre -->
+    <div class="content-card">
+        <div class="chapter-content">
+            {{ content | safe }}
+        </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="content-card">
+        <div class="row">
+            <div class="col-md-6">
+                <h5><i class="bi bi-lightbulb"></i> Vous avez aimé ce chapitre ?</h5>
+                <p>Continuez votre apprentissage avec le chapitre suivant :</p>
+                {% if next_chapter %}
+                <a href="{{ url_for('chapter', section=section, chapter_id=next_chapter[0]) }}"
+                   class="btn-custom">
+                    <i class="bi bi-arrow-right"></i> Chapitre suivant
+                </a>
+                {% else %}
+                <a href="{{ url_for('home') }}" class="btn-custom">
+                    <i class="bi bi-house"></i> Retour à l'accueil
+                </a>
+                {% endif %}
+            </div>
+            <div class="col-md-6">
+                <h5><i class="bi bi-share"></i> Partager ce chapitre</h5>
+                <p>Copiez ce lien pour partager :</p>
+                <input type="text" class="form-control"
+                       value="{{ request.url }}" readonly
+                       style="background-color: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white;">
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Styles spécifiques au contenu des chapitres */
+.chapter-content {
+    line-height: 1.6;
+}
+
+.chapter-content h1,
+.chapter-content h2,
+.chapter-content h3,
+.chapter-content h4,
+.chapter-content h5,
+.chapter-content h6 {
+    color: var(--text-light);
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+}
+
+.chapter-content h1 { font-size: 2rem; border-bottom: 2px solid var(--text-light); padding-bottom: 0.5rem; }
+.chapter-content h2 { font-size: 1.6rem; border-bottom: 1px solid var(--accent-color); padding-bottom: 0.3rem; }
+.chapter-content h3 { font-size: 1.4rem; color: #5bc0de; }
+.chapter-content h4 { font-size: 1.2rem; color: #5cb85c; }
+
+.chapter-content p {
+    margin-bottom: 1rem;
+}
+
+.chapter-content ul, .chapter-content ol {
+    margin-bottom: 1rem;
+    padding-left: 2rem;
+}
+
+.chapter-content li {
+    margin-bottom: 0.5rem;
+}
+
+.chapter-content blockquote {
+    border-left: 4px solid var(--text-light);
+    padding-left: 1rem;
+    margin: 1.5rem 0;
+    font-style: italic;
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 1rem;
+    border-radius: 8px;
+}
+
+.chapter-content code {
+    background-color: #2d3748;
+    color: #e6f3ff;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 0.9em;
+}
+
+.chapter-content pre {
+    background-color: #2d3748;
+    border: 1px solid #4a5568;
+    border-radius: 8px;
+    padding: 1rem;
+    overflow-x: auto;
+    margin: 1rem 0;
+}
+
+.chapter-content pre code {
+    background: none;
+    padding: 0;
+    color: #e6f3ff;
+}
+
+.chapter-content table {
+    width: 100%;
+    margin: 1rem 0;
+    border-collapse: collapse;
+}
+
+.chapter-content th,
+.chapter-content td {
+    padding: 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.chapter-content th {
+    background-color: var(--accent-color);
+    color: white;
+    font-weight: bold;
+}
+
+.chapter-content tr:nth-child(even) {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.chapter-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 1rem 0;
+}
+
+.chapter-content .alert {
+    border-radius: 8px;
+    margin: 1rem 0;
+}
+
+.chapter-content .alert-info {
+    background-color: rgba(15, 52, 96, 0.2);
+    border-color: #0f3460;
+    color: #5bc0de;
+}
+
+.chapter-content .alert-success {
+    background-color: rgba(40, 167, 69, 0.2);
+    border-color: #28a745;
+    color: #5cb85c;
+}
+
+.chapter-content .alert-warning {
+    background-color: rgba(255, 193, 7, 0.2);
+    border-color: #ffc107;
+    color: #ffc107;
+}
+
+.chapter-content .alert-danger {
+    background-color: rgba(220, 53, 69, 0.2);
+    border-color: #dc3545;
+    color: #dc3545;
+}
+
+/* Animations */
+.chapter-content .highlight {
+    animation: highlight 2s ease-out;
+}
+
+@keyframes highlight {
+    0% { background-color: var(--text-light); color: var(--secondary-dark); }
+    100% { background-color: transparent; color: var(--text-white); }
+}
+</style>
+
+{% block scripts %}
+<script>
+// Fonction pour mettre en évidence les blocs de code importants
+document.addEventListener('DOMContentLoaded', function() {
+    // Ajouter des boutons "Copier" aux blocs de code
+    document.querySelectorAll('pre').forEach(function(pre) {
+        const button = document.createElement('button');
+        button.className = 'copy-button';
+        button.innerHTML = '<i class="bi bi-clipboard"></i> Copier';
+        button.style.cssText = `
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        `;
+
+        const wrapper = document.createElement('div');
+        wrapper.style.position = 'relative';
+        pre.parentNode.insertBefore(wrapper, pre);
+        wrapper.appendChild(pre);
+        wrapper.appendChild(button);
+
+        button.addEventListener('click', function() {
+            const code = pre.textContent || pre.innerText;
+            navigator.clipboard.writeText(code).then(function() {
+                button.innerHTML = '<i class="bi bi-check"></i> Copié !';
+                button.style.background = 'var(--text-light)';
+                setTimeout(() => {
+                    button.innerHTML = '<i class="bi bi-clipboard"></i> Copier';
+                    button.style.background = 'var(--accent-color)';
+                }, 2000);
+            });
+        });
+    });
+
+    // Smooth scroll pour les ancres
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+});
+</script>
+{% endblock %}
+{% endblock %}
